@@ -89,7 +89,7 @@ Estos tiempos se midieron con la versión original del proyecto (diciembre de 20
    - Evitar carpetas sincronizadas con OneDrive: Unity genera muchos archivos en `Library` y la sincronización causa errores
 
 2. Abrir proyecto en Unity
-   - En Unity Hub: **Projects → Add → Add project from disk** y seleccionar la carpeta que contiene `Assets`, `Packages` y `ProjectSettings` (no usar "New project")
+   - En Unity Hub: **Projects → Add → Add project from disk** y seleccionar la carpeta que contiene `Assets`, `Packages` y `ProjectSettings`
    - Abrirlo con la versión de Unity indicada en Configuración Adicional
    - Asegurarse de tener instalados todos los paquetes mencionados
 
@@ -104,7 +104,7 @@ Estos tiempos se midieron con la versión original del proyecto (diciembre de 20
 El agente puede mostrar cómo explora el laberinto antes de moverse:
 
 1. Abrir una escena en `Assets/Scenes` (Fácil, Medio o Difícil)
-2. En **Hierarchy** seleccionar el agente: "White mojon" en Fácil o "Agente" en Medio y Difícil
+2. En **Hierarchy** seleccionar el agente: Esta nombrado como "Agente"
 3. En el **Inspector**, dentro de "Visualizacion de la busqueda BFS", marcar **Show Search**
 4. Pulsar **Play**
 
