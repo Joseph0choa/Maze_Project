@@ -20,4 +20,6 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Dificil.unity
     guid: e4ca04394a8cec4438108bc26c34863b
-  m_configObjects: {}
+  m_configObjects:
+    Unity.XR.Oculus.Settings: {fileID: 11400000, guid: 4967f860c1f13d04db194fac111c5d0c, type: 2}
+    com.unity.xr.management.loader_settings: {fileID: 11400000, guid: 662b2d7a5e3ef7445a6f6ce4cd52af44, type: 2}
