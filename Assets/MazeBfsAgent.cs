@@ -245,8 +245,14 @@ public abstract class MazeBfsAgent : MonoBehaviour
         overheadCamera.orthographicSize = Mathf.Max(height, width / overheadCamera.aspect) * 0.5f * 1.05f;
         overheadCamera.nearClipPlane = 1f;
         overheadCamera.farClipPlane = 200f;
-        // Se dibuja encima de la camara del jugador mientras esta activa.
-        overheadCamera.depth = Camera.main != null ? Camera.main.depth + 1f : 10f;
+        // Se dibuja encima de todas las camaras de la escena mientras esta activa
+        // (las escenas tienen dos: "Main Camera" con depth -1 y la del jugador con 0).
+        float maxDepth = 0f;
+        foreach (Camera sceneCamera in Camera.allCameras)
+        {
+            if (sceneCamera != overheadCamera) maxDepth = Mathf.Max(maxDepth, sceneCamera.depth);
+        }
+        overheadCamera.depth = maxDepth + 1f;
     }
 
     static Vector2Int WorldToCell(Vector3 position, Vector2 cellSize)

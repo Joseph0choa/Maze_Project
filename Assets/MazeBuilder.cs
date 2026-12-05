@@ -43,6 +43,24 @@ public static class MazeBuilder
 
         BuildWalls(maze, cellSize, wallScale, wallMaterial, wallChunksPerSide, root.transform);
         BuildFloor(maze.GetLength(0), maze.GetLength(1), cellSize, floorMaterial, root.transform);
+
+        MarkAsNotSaved(root);
+    }
+
+    // El laberinto se regenera al cargar la escena, asi que no debe guardarse dentro
+    // del archivo .unity cuando se guarda la escena en el editor (Ctrl+S).
+    static void MarkAsNotSaved(GameObject root)
+    {
+        foreach (Transform child in root.GetComponentsInChildren<Transform>(true))
+        {
+            child.gameObject.hideFlags = HideFlags.DontSaveInEditor;
+
+            MeshFilter filter = child.GetComponent<MeshFilter>();
+            if (filter != null && filter.sharedMesh != null)
+            {
+                filter.sharedMesh.hideFlags = HideFlags.DontSaveInEditor;
+            }
+        }
     }
 
     public static void DestroyGenerated()
