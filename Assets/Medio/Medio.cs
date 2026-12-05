@@ -144,6 +144,8 @@ public class MazeOptimization1 : MonoBehaviour
 
     public Vector2 cellSize = new Vector2(1, 1);
     public Vector3 wallScale = new Vector3(1, 1, 1); // Escala para las paredes
+    // Las paredes se dividen en bloques de N x N para que Unity descarte los que no se ven
+    public int wallChunksPerSide = 3;
     private bool mazeGenerated = false; // Bandera para verificar si el laberinto ya ha sido generado
 
     void Awake()
@@ -154,7 +156,7 @@ public class MazeOptimization1 : MonoBehaviour
 #if UNITY_EDITOR
     void Update()
     {
-        if (!Application.isPlaying && !mazeGenerated) // Solo generar si aún no ha sido generado
+        if (!Application.isPlaying && !mazeGenerated) // Solo generar si aun no ha sido generado
         {
             GenerateMaze();
         }
@@ -165,121 +167,15 @@ public class MazeOptimization1 : MonoBehaviour
     {
         if (mazeGenerated) return; // Evita generar el laberinto si ya ha sido generado
 
-        DestroyPreviousMaze(); // Asegura que no haya duplicados
-        CombineMeshesForMaze(); // Combina las mallas del laberinto
+        // MazeBuilder borra el laberinto anterior y crea paredes y piso optimizados
+        MazeBuilder.Rebuild(
+            maze,
+            cellSize,
+            wallScale,
+            wallPrefab.GetComponent<MeshRenderer>().sharedMaterial,
+            floorPrefab.GetComponent<MeshRenderer>().sharedMaterial,
+            wallChunksPerSide);
 
         mazeGenerated = true; // Marca el laberinto como generado
-    }
-
-    void DestroyPreviousMaze()
-    {
-        GameObject walls = GameObject.Find("CombinedWalls");
-
-        if (walls) DestroyImmediate(walls);
-        MazeFloorBuilder.DestroyExisting();
-    }
-
-    void CombineMeshesForMaze()
-    {
-        CombineInstance[] wallCombines = new CombineInstance[CountCells(1)];
-
-        int wallIndex = 0;
-
-        for (int x = 0; x < maze.GetLength(0); x++)
-        {
-            for (int y = 0; y < maze.GetLength(1); y++)
-            {
-                Vector3 position = new Vector3(x * cellSize.x, 0, y * cellSize.y);
-
-                if (maze[x, y] == 1) // Pared
-                {
-                    wallCombines[wallIndex] = CreateCombineInstance(wallPrefab, position, wallScale);
-                    wallIndex++;
-                }
-            }
-        }
-
-        // Dividir las mallas de las paredes en 9 partes
-        if (wallCombines.Length > 0)
-        {
-            DivideAndCreateCombinedObject(wallCombines, "CombinedWalls", wallPrefab.GetComponent<MeshRenderer>().sharedMaterial);
-        }
-
-        // Piso: un solo quad con BoxCollider en lugar de un Plane por celda
-        MazeFloorBuilder.Build(maze.GetLength(0), maze.GetLength(1), cellSize, floorPrefab.GetComponent<MeshRenderer>().sharedMaterial);
-    }
-
-    CombineInstance CreateCombineInstance(GameObject prefab, Vector3 position, Vector3 scale)
-    {
-        MeshFilter meshFilter = prefab.GetComponent<MeshFilter>();
-        Matrix4x4 matrix = Matrix4x4.TRS(position, Quaternion.identity, scale);
-
-        return new CombineInstance
-        {
-            mesh = meshFilter.sharedMesh,
-            transform = matrix
-        };
-    }
-
-    void DivideAndCreateCombinedObject(CombineInstance[] combines, string name, Material material)
-    {
-        int totalObjects = combines.Length;
-        int batchSize = totalObjects / 9; // Dividir en 9 partes
-        int remainder = totalObjects % 9;
-        int startIndex = 0;
-
-        for (int i = 0; i < 9; i++)
-        {
-            int currentBatchSize = batchSize + (i < remainder ? 1 : 0); // Ajustar el tamaño del lote
-
-            // Crear un nuevo lote de CombineInstance para este pedazo
-            List<CombineInstance> batch = new List<CombineInstance>();
-
-            for (int j = startIndex; j < startIndex + currentBatchSize; j++)
-            {
-                batch.Add(combines[j]);
-            }
-
-            // Crear el objeto combinado para este lote
-            CreateCombinedObject(batch.ToArray(), name + "_" + i, material);
-            startIndex += currentBatchSize; // Avanzar al siguiente grupo
-        }
-    }
-
-    void CreateCombinedObject(CombineInstance[] combines, string name, Material material)
-    {
-        if (combines.Length == 0) return;
-
-        GameObject combinedObject = new GameObject(name);
-
-        MeshFilter meshFilter = combinedObject.AddComponent<MeshFilter>();
-        MeshRenderer meshRenderer = combinedObject.AddComponent<MeshRenderer>();
-        MeshCollider meshCollider = combinedObject.AddComponent<MeshCollider>();
-
-        Mesh combinedMesh = new Mesh
-        {
-            indexFormat = UnityEngine.Rendering.IndexFormat.UInt32 // Permite más vértices
-        };
-
-        combinedMesh.CombineMeshes(combines);
-        meshFilter.mesh = combinedMesh;
-
-        meshRenderer.material = material;
-        meshCollider.sharedMesh = combinedMesh;
-
-        combinedObject.isStatic = true;
-    }
-
-    int CountCells(int value)
-    {
-        int count = 0;
-        for (int x = 0; x < maze.GetLength(0); x++)
-        {
-            for (int y = 0; y < maze.GetLength(1); y++)
-            {
-                if (maze[x, y] == value) count++;
-            }
-        }
-        return count;
     }
 }
