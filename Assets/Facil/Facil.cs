@@ -89,19 +89,16 @@ public class MazeOptimization : MonoBehaviour
     void DestroyPreviousMaze()
     {
         GameObject walls = GameObject.Find("CombinedWalls");
-        GameObject floors = GameObject.Find("CombinedFloors");
 
         if (walls) DestroyImmediate(walls);
-        if (floors) DestroyImmediate(floors);
+        MazeFloorBuilder.DestroyExisting();
     }
 
     void CombineMeshesForMaze()
     {
         CombineInstance[] wallCombines = new CombineInstance[CountCells(1)];
-        CombineInstance[] floorCombines = new CombineInstance[CountCells(0)];
 
         int wallIndex = 0;
-        int floorIndex = 0;
 
         for (int x = 0; x < maze.GetLength(0); x++)
         {
@@ -114,11 +111,6 @@ public class MazeOptimization : MonoBehaviour
                     wallCombines[wallIndex] = CreateCombineInstance(wallPrefab, position, wallScale);
                     wallIndex++;
                 }
-                else if (maze[x, y] == 0) // Suelo
-                {
-                    floorCombines[floorIndex] = CreateCombineInstance(floorPrefab, position, Vector3.one);
-                    floorIndex++;
-                }
             }
         }
 
@@ -128,11 +120,8 @@ public class MazeOptimization : MonoBehaviour
             CreateCombinedObject(wallCombines, "CombinedWalls", wallPrefab.GetComponent<MeshRenderer>().sharedMaterial);
         }
 
-        // Crear malla combinada para el suelo
-        if (floorCombines.Length > 0)
-        {
-            CreateCombinedObject(floorCombines, "CombinedFloors", floorPrefab.GetComponent<MeshRenderer>().sharedMaterial);
-        }
+        // Piso: un solo quad con BoxCollider en lugar de un Plane por celda
+        MazeFloorBuilder.Build(maze.GetLength(0), maze.GetLength(1), cellSize, floorPrefab.GetComponent<MeshRenderer>().sharedMaterial);
     }
 
     CombineInstance CreateCombineInstance(GameObject prefab, Vector3 position, Vector3 scale)
