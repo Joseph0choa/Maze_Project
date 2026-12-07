@@ -43,12 +43,12 @@ Estos tiempos se midieron con la versión original del proyecto (diciembre de 20
 ## Instalación de Paquetes de Unity
 
 ### Paquetes Esenciales
-1. **Oculus Integration**
-   - Versión: 49.0 o superior
-   - Descargar desde: Unity Asset Store
-   - Componentes clave: 
-     * XR Managment (Oculus - Android)
-     * Meta All In One SDK
+Todos están declarados en `Packages/manifest.json`, así que Unity los descarga solo al abrir el proyecto.
+
+1. **XR Plugin Management (4.7.0) y Oculus XR Plugin (4.5.6)**
+   - Hacen que el juego corra en las Oculus Quest 2
+   - Ya vienen configurados para Android (ver [Ejecutar en Oculus Quest 2](#ejecutar-en-oculus-quest-2))
+   - No se necesita Oculus Integration ni el Meta All In One SDK del Asset Store
 
 2. **TextMeshPro**
    - Incluido en paquetes estándar de Unity
@@ -64,11 +64,8 @@ Estos tiempos se midieron con la versión original del proyecto (diciembre de 20
    
 ### Configuración Adicional
 - Unity 2022.3.62f3 (sirve cualquier 2022.3 desde la 62f2; las versiones anteriores tienen la vulnerabilidad de seguridad CVE-2025-59489)
+- Módulo **Android Build Support** de Unity, con **OpenJDK** y **Android SDK & NDK Tools** (se agrega en Unity Hub: **Installs → ⚙ → Add modules**)
 - .NET Framework 4.x 
-- Soporte para realidad virtual habilitado
-
-### Dependencias Externas
-- Oculus Quest 2 SDK
 
 ## Tecnologías Utilizadas
 - Unity 3D
@@ -93,11 +90,51 @@ Estos tiempos se midieron con la versión original del proyecto (diciembre de 20
    - Abrirlo con la versión de Unity indicada en Configuración Adicional
    - Asegurarse de tener instalados todos los paquetes mencionados
 
-3. Configurar integración de Oculus Quest 2
-   - Conectar dispositivo
-   - Configurar permisos de desarrollador
+3. Probar en el PC
+   - Abrir `Assets/Scenes/Menu.unity` y pulsar **Play**. Sin gafas el juego se controla con teclado y ratón
 
-4. Compilar y ejecutar el proyecto
+4. Probar en las gafas
+   - Seguir los pasos de [Ejecutar en Oculus Quest 2](#ejecutar-en-oculus-quest-2)
+
+## Ejecutar en Oculus Quest 2
+
+El juego se instala en las gafas como una aplicación Android (APK) y corre en ellas sin necesidad de un PC conectado.
+
+### Configuración del proyecto (ya incluida)
+- **XR Plug-in Management → pestaña Android:** Oculus activado e *Initialize XR on Startup* marcado
+- **Oculus:** dispositivo objetivo Quest 2, renderizado *Multiview*
+- **Player → Android:** API mínima 29, *Scripting Backend* IL2CPP, arquitectura ARM64 y compresión de texturas ASTC
+- **Nombre de la aplicación:** Mave (`com.DefaultCompany.Mave`)
+
+Si Oculus no queda activado en la pestaña de **Android** (la del robot), la APK abre como una ventana plana de celular en lugar de en VR.
+
+### Preparar las gafas (solo la primera vez)
+1. Crear una organización de desarrollador en [developers.meta.com](https://developers.meta.com) con la misma cuenta de Meta de las gafas
+2. En la app **Meta Horizon** del celular: **Dispositivos → Quest 2 → Configuración de las gafas → Modo desarrollador** y activarlo. Reiniciar las gafas
+3. Conectar las gafas al PC con un cable USB-C **de datos** (los que solo cargan no sirven; Windows muestra un "Dispositivo USB desconocido")
+4. Con las gafas puestas, aceptar **Permitir la depuración USB** y marcar "Permitir siempre desde este equipo"
+
+### Compilar e instalar
+1. En Unity: **File → Build Settings**, plataforma **Android** activa
+2. En **Run Device** elegir **Oculus Quest 2** (pulsar **Refresh** si no aparece)
+3. Pulsar **Build And Run**. La APK se instala y el juego se abre en las gafas
+4. Para abrirlo después: **Biblioteca → Fuentes desconocidas → Mave**
+
+### Controles en VR
+- **Mirar y girar:** con la cabeza; para dar la vuelta hay que girar físicamente
+- **Caminar:** joystick izquierdo, hacia donde se está mirando
+- **Menús:** aparecen flotando al frente. Se apunta con el control (sale un láser azul) y se pulsa con el **gatillo** o el botón **A/X**
+
+Los menús son Canvas en modo *Screen Space - Overlay*, que no se dibuja en VR. `VRMenuSupport` los convierte a *World Space* al ejecutar con gafas, y `VRHeadTracking` aplica el movimiento de la cabeza a la cámara del jugador (`Camera`, dentro de `Player`), porque Unity solo lo hace automáticamente con la cámara etiquetada *MainCamera*. En el PC ninguno de los dos hace nada.
+
+### Ver los registros del juego
+Con las gafas conectadas, los mensajes de Unity (ruta del BFS, tiempo del agente, errores) se pueden leer con `adb`, que viene con el módulo de Android de Unity:
+
+```bash
+adb logcat -s Unity
+```
+
+`adb.exe` está en `<carpeta de Unity>/Editor/Data/PlaybackEngines/AndroidPlayer/SDK/platform-tools/`. En las pruebas, el laberinto Mediano corre a 72 FPS estables, el máximo de las Quest 2.
 
 ## Visualizar la Búsqueda BFS
 
@@ -127,6 +164,8 @@ Para medir los tiempos del agente se debe dejar **Show Search** desactivado, ya 
 | `Assets/Facil/Facil.cs`, `Assets/Medio/Medio.cs`, `Assets/Dificil.cs` | Matriz de cada laberinto |
 | `Assets/Facil/Movimiento1.cs`, `Assets/Movimiento2.cs`, `Assets/Movimiento3.cs` | Agente de cada nivel |
 | `Assets/el jugador mk.cs` | Control en primera persona del jugador |
+| `Assets/VRHeadTracking.cs` | Aplica el movimiento de la cabeza a la cámara del jugador en VR |
+| `Assets/VRMenuSupport.cs` | Muestra los menús frente al jugador en VR y permite pulsarlos con el control |
 | `Assets/MenuPausa*.cs`, `Assets/Menuinicial.cs`, `Assets/Dificultad.cs` | Menús y selección de dificultad |
 
 ## Contribuidores
