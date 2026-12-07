@@ -51,7 +51,11 @@ public class FirstPersonController : MonoBehaviour
         float moveForward = Input.GetAxis("Vertical") * speed;
         float moveSide = Input.GetAxis("Horizontal") * speed;
 
-        Vector3 move = transform.right * moveSide + transform.forward * moveForward;
+        // En VR se avanza hacia donde mira la cabeza; en el PC, hacia donde apunta el cuerpo.
+        Transform basis = VRHeadTracking.ViewCamera != null ? VRHeadTracking.ViewCamera.transform : transform;
+        Vector3 forward = Vector3.ProjectOnPlane(basis.forward, Vector3.up).normalized;
+        Vector3 right = Vector3.ProjectOnPlane(basis.right, Vector3.up).normalized;
+        Vector3 move = right * moveSide + forward * moveForward;
 
         // Movimiento directo sin suavizado
         rb.MovePosition(rb.position + move * Time.fixedDeltaTime);
