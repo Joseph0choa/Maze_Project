@@ -121,13 +121,6 @@ Solo hace falta la primera vez.
 
 Con las gafas activas, `VRMenuSupport` coloca los menús en el espacio 3D frente al jugador y `VRHeadTracking` mueve la cámara del jugador (`Camera`, dentro de `Player`) con la cabeza. En el PC ninguno de los dos interviene.
 
-### Solución de problemas
-
-| Síntoma | Causa | Solución |
-|---------|-------|----------|
-| Windows muestra "Dispositivo USB desconocido" o las gafas no aparecen en **Run Device** | Cable USB solo de carga | Usar un cable USB-C de datos |
-| El juego abre como una ventana plana | Oculus desactivado en la pestaña Android de XR Plug-in Management | Activarlo y volver a compilar |
-
 ### Ver los registros del juego
 Los mensajes de Unity (ruta del BFS, tiempo del agente, errores) se leen con `adb` mientras las gafas están conectadas. `adb` viene incluido en el módulo de Android de Unity:
 
