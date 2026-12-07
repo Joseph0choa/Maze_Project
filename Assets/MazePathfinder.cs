@@ -3,10 +3,8 @@ using UnityEngine;
 
 // Busqueda por anchura (BFS) sobre la matriz del laberinto (0 = pasillo, 1 = pared).
 //
-// Trabaja con indices enteros de celda en lugar de Vector3, asi que una busqueda en
-// el laberinto Dificil (200 x 200) tarda pocos milisegundos. Explora los vecinos en
-// el mismo orden que la version original (+X, -X, +Z, -Z), por lo que encuentra
-// exactamente la misma ruta.
+// Trabaja con indices enteros de celda, asi que una busqueda en el laberinto Dificil
+// (200 x 200) tarda pocos milisegundos. Explora los vecinos en el orden +X, -X, +Z, -Z.
 public static class MazePathfinder
 {
     public class Result

@@ -3,44 +3,44 @@ using System.Collections.Generic;
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody))]
-public class FirstPersonController : MonoBehaviour
+public class PlayerController : MonoBehaviour
 {
     public float speed = 5.0f;
     public float sensitivity = 2.0f;
-    public Transform spawnPoint; // Objeto para asignar la ubicaci髇 de inicio
+    public Transform spawnPoint; // Objeto para asignar la ubicaci贸n de inicio
 
     private Rigidbody rb;
-    private float rotationX = 0.0f;  // Rotaci髇 vertical (arriba/abajo)
-    private float rotationY = 0.0f;  // Rotaci髇 horizontal (izquierda/derecha)
+    private float rotationX = 0.0f;  // Rotaci贸n vertical (arriba/abajo)
+    private float rotationY = 0.0f;  // Rotaci贸n horizontal (izquierda/derecha)
 
     void Start()
     {
         rb = GetComponent<Rigidbody>();
-        rb.freezeRotation = true; // Evita que el Rigidbody rote debido a la f韘ica
+        rb.freezeRotation = true; // Evita que el Rigidbody rote debido a la f铆sica
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
 
-        // Asignar la posici髇 del jugador al spawnPoint si se ha asignado
+        // Asignar la posici贸n del jugador al spawnPoint si se ha asignado
         if (spawnPoint != null)
         {
             transform.position = spawnPoint.position;
-            transform.rotation = spawnPoint.rotation; // Si tambi閚 deseas ajustar la rotaci髇
+            transform.rotation = spawnPoint.rotation; // Si tambi茅n deseas ajustar la rotaci贸n
         }
     }
 
     void Update()
     {
-        // Control de la c醡ara (rotaci髇 vertical)
+        // Control de la c谩mara (rotaci贸n vertical)
         float mouseX = Input.GetAxis("Mouse X") * sensitivity;
         float mouseY = Input.GetAxis("Mouse Y") * sensitivity;
 
-        // Rotaci髇 vertical (arriba y abajo)
+        // Rotaci贸n vertical (arriba y abajo)
         rotationX -= mouseY;
-        rotationX = Mathf.Clamp(rotationX, -90, 90); // Limitar la rotaci髇 para evitar giros extremos
+        rotationX = Mathf.Clamp(rotationX, -90, 90); // Limitar la rotaci贸n para evitar giros extremos
 
-        Camera.main.transform.localRotation = Quaternion.Euler(rotationX, 0, 0); // Rotar solo la c醡ara
+        Camera.main.transform.localRotation = Quaternion.Euler(rotationX, 0, 0); // Rotar solo la c谩mara
 
-        // Rotaci髇 horizontal (izquierda y derecha)
+        // Rotaci贸n horizontal (izquierda y derecha)
         rotationY += mouseX;
         transform.rotation = Quaternion.Euler(0, rotationY, 0); // Rotar el cuerpo del jugador
     }

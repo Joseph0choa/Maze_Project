@@ -6,8 +6,7 @@ using UnityEngine.XR;
 //
 // Unity solo aplica el seguimiento de la cabeza automaticamente a la camara con la
 // etiqueta "MainCamera". En los laberintos, la camara que se ve es "Camera", dentro de
-// Player, asi que al girar la cabeza la vista no cambiaba. Este script le aplica la
-// rotacion (y un poco de movimiento) de la cabeza a esa camara.
+// Player, y este script le aplica la rotacion (y un poco de movimiento) de la cabeza.
 //
 // - Al empezar cada escena, la direccion en la que mira el jugador se toma como el frente
 //   de la camara, asi siempre se empieza mirando hacia donde se diseno la escena.

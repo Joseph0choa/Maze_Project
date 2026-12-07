@@ -2,26 +2,26 @@
 
 ## Descripción del Proyecto
 
-Proyecto de investigación que compara el rendimiento de navegación en laberintos entre un agente autónomo utilizando el algoritmo de Búsqueda por Anchura (BFS) y participantes humanos en entornos de realidad virtual inmersivos.
+Proyecto de investigación que compara el rendimiento de navegación en laberintos entre un agente autónomo que usa el algoritmo de Búsqueda por Anchura (BFS) y jugadores humanos en realidad virtual.
 
 ## Características Principales
 
-- Generación de laberintos 3D utilizando Unity
-- Algoritmo de navegación autónoma Búsqueda por Anchura (BFS)
-- Interacción de Realidad Virtual (VR) con Oculus Quest 2
-- Análisis comparativo de rendimiento entre agente de IA y jugadores humanos
+- Laberintos 3D generados en Unity a partir de matrices
+- Agente autónomo que navega con Búsqueda por Anchura (BFS)
+- Realidad virtual con Oculus Quest 2
+- Comparación de tiempos entre el agente y jugadores humanos
 
 ## Metodología
 
 ### Generación de Laberintos
-- Implementado mediante matrices 2D que representan caminos (0) y paredes (1)
-- Generación dinámica de entornos de laberintos 3D al cargar cada escena
-- Tres niveles de complejidad: Laberintos Pequeño (Fácil, 51×51), Mediano (Medio, 130×132) y Grande (Difícil, 200×200)
-- Geometría optimizada: el piso es un solo plano y de las paredes solo se generan las caras visibles, lo que mantiene el laberinto Grande en unos 15 mil triángulos
+- Cada laberinto es una matriz 2D de caminos (0) y paredes (1)
+- El laberinto 3D se genera al cargar cada escena
+- Tres niveles: Pequeño (Fácil, 51×51), Mediano (Medio, 130×132) y Grande (Difícil, 200×200)
+- El piso es un solo plano y de las paredes se generan únicamente las caras visibles; el laberinto Grande tiene unos 15 mil triángulos
 
 ### Estrategias de Navegación
-- Algoritmo BFS: parte de la celda del agente y explora el laberinto por niveles de distancia, por lo que la primera vez que llega a la meta lo hace por la ruta más corta. El agente conoce el mapa completo y calcula la ruta antes de moverse
-- Navegación Humana: Búsqueda de rutas intuitiva en entorno de realidad virtual
+- Algoritmo BFS: parte de la celda del agente y explora el laberinto por niveles de distancia, de modo que la primera vez que llega a la meta lo hace por la ruta más corta. El agente conoce el mapa completo y calcula la ruta antes de moverse
+- Navegación humana: el jugador busca la salida en primera persona dentro de la realidad virtual
 
 ## Resultados Experimentales
 
@@ -33,39 +33,34 @@ Proyecto de investigación que compara el rendimiento de navegación en laberint
 | Mediano             | 05:50.51          | 07:29.52             |
 | Grande              | 11:33.46          | 16:44.07             |
 
-Estos tiempos se midieron con la versión original del proyecto (diciembre de 2024), antes de las optimizaciones de geometría y del BFS. Ahora el agente escribe en la consola de Unity cuánto tardó en llegar a la meta.
+Tiempos medidos en diciembre de 2024. Al llegar a la meta, el agente escribe su tiempo en la consola de Unity.
 
 ### Hallazgos Principales
-- El agente BFS supera consistentemente a los jugadores humanos
-- La diferencia de rendimiento aumenta con la complejidad del laberinto
-- La exploración algorítmica sistemática resulta más eficiente que la navegación intuitiva
+- El agente BFS fue más rápido que el jugador humano en los tres laberintos
+- La diferencia creció con el tamaño del laberinto: 9 s en el Pequeño, 1 min 39 s en el Mediano y 5 min 11 s en el Grande
 
 ## Instalación de Paquetes de Unity
 
 ### Paquetes Esenciales
-Todos están declarados en `Packages/manifest.json`, así que Unity los descarga solo al abrir el proyecto.
+Todos están declarados en `Packages/manifest.json` y Unity los descarga al abrir el proyecto.
 
 1. **XR Plugin Management (4.7.0) y Oculus XR Plugin (4.5.6)**
-   - Hacen que el juego corra en las Oculus Quest 2
-   - Ya vienen configurados para Android (ver [Ejecutar en Oculus Quest 2](#ejecutar-en-oculus-quest-2))
-   - No se necesita Oculus Integration ni el Meta All In One SDK del Asset Store
+   - Ejecutan el juego en las Oculus Quest 2
+   - Configurados para Android (ver [Ejecutar en Oculus Quest 2](#ejecutar-en-oculus-quest-2))
 
 2. **TextMeshPro**
-   - Incluido en paquetes estándar de Unity
-   - Necesario para interfaz de usuario
+   - Textos de la interfaz de usuario
 
 3. **AI Navigation**
-   - Incluido en el proyecto
-   - El agente no usa NavMesh: calcula su ruta con su propio BFS (`MazePathfinder`)
-     
+   - Incluido en el proyecto. El agente calcula su ruta con su propio BFS (`MazePathfinder`)
+
 4. **TMP Essentials, Examples & Extras**
-   - Creación e interacción con Canvas
-   
-   
+   - Fuentes y materiales de los menús
+
 ### Configuración Adicional
-- Unity 2022.3.62f3 (sirve cualquier 2022.3 desde la 62f2; las versiones anteriores tienen la vulnerabilidad de seguridad CVE-2025-59489)
-- Módulo **Android Build Support** de Unity, con **OpenJDK** y **Android SDK & NDK Tools** (se agrega en Unity Hub: **Installs → ⚙ → Add modules**)
-- .NET Framework 4.x 
+- Unity 2022.3.62f3, o cualquier 2022.3 a partir de la 62f2, que incluye el parche de seguridad CVE-2025-59489
+- Módulo **Android Build Support** de Unity, con **OpenJDK** y **Android SDK & NDK Tools**. Se agrega en Unity Hub, en **Installs**, con el botón de opciones de la versión y **Add modules**
+- .NET Framework 4.x
 
 ## Tecnologías Utilizadas
 - Unity 3D
@@ -83,65 +78,71 @@ Todos están declarados en `Packages/manifest.json`, así que Unity los descarga
 ## Instrucciones de Instalación
 
 1. Clonar el repositorio
-   - Evitar carpetas sincronizadas con OneDrive: Unity genera muchos archivos en `Library` y la sincronización causa errores
+   - Usar una carpeta fuera de OneDrive: Unity genera muchos archivos en `Library` y la sincronización interfiere con ellos
 
-2. Abrir proyecto en Unity
+2. Abrir el proyecto en Unity
    - En Unity Hub: **Projects → Add → Add project from disk** y seleccionar la carpeta que contiene `Assets`, `Packages` y `ProjectSettings`
    - Abrirlo con la versión de Unity indicada en Configuración Adicional
-   - Asegurarse de tener instalados todos los paquetes mencionados
 
 3. Probar en el PC
-   - Abrir `Assets/Scenes/Menu.unity` y pulsar **Play**. Sin gafas el juego se controla con teclado y ratón
+   - Abrir `Assets/Scenes/Menu.unity` y pulsar **Play**. En el PC el juego se controla con teclado y ratón
 
 4. Probar en las gafas
    - Seguir los pasos de [Ejecutar en Oculus Quest 2](#ejecutar-en-oculus-quest-2)
 
 ## Ejecutar en Oculus Quest 2
 
-El juego se instala en las gafas como una aplicación Android (APK) y corre en ellas sin necesidad de un PC conectado.
+El juego se instala en las gafas como una aplicación Android (APK) y corre directamente en ellas.
 
-### Configuración del proyecto (ya incluida)
-- **XR Plug-in Management → pestaña Android:** Oculus activado e *Initialize XR on Startup* marcado
+### Configuración del proyecto
+- **XR Plug-in Management, pestaña Android:** Oculus activado e *Initialize XR on Startup* marcado
 - **Oculus:** dispositivo objetivo Quest 2, renderizado *Multiview*
-- **Player → Android:** API mínima 29, *Scripting Backend* IL2CPP, arquitectura ARM64 y compresión de texturas ASTC
+- **Player, pestaña Android:** API mínima 29, *Scripting Backend* IL2CPP, arquitectura ARM64 y compresión de texturas ASTC
 - **Nombre de la aplicación:** Mave (`com.DefaultCompany.Mave`)
 
-Si Oculus no queda activado en la pestaña de **Android** (la del robot), la APK abre como una ventana plana de celular en lugar de en VR.
+### Preparar las gafas
+Solo hace falta la primera vez.
 
-### Preparar las gafas (solo la primera vez)
 1. Crear una organización de desarrollador en [developers.meta.com](https://developers.meta.com) con la misma cuenta de Meta de las gafas
-2. En la app **Meta Horizon** del celular: **Dispositivos → Quest 2 → Configuración de las gafas → Modo desarrollador** y activarlo. Reiniciar las gafas
-3. Conectar las gafas al PC con un cable USB-C **de datos** (los que solo cargan no sirven; Windows muestra un "Dispositivo USB desconocido")
+2. En la app **Meta Horizon** del celular, activar **Dispositivos → Quest 2 → Configuración de las gafas → Modo desarrollador** y reiniciar las gafas
+3. Conectar las gafas al PC con un cable USB-C de datos
 4. Con las gafas puestas, aceptar **Permitir la depuración USB** y marcar "Permitir siempre desde este equipo"
 
 ### Compilar e instalar
-1. En Unity: **File → Build Settings**, plataforma **Android** activa
-2. En **Run Device** elegir **Oculus Quest 2** (pulsar **Refresh** si no aparece)
+1. En Unity: **File → Build Settings**, con la plataforma **Android** activa
+2. En **Run Device**, elegir **Oculus Quest 2** (pulsar **Refresh** si no aparece)
 3. Pulsar **Build And Run**. La APK se instala y el juego se abre en las gafas
-4. Para abrirlo después: **Biblioteca → Fuentes desconocidas → Mave**
+4. Para abrirlo más tarde: **Biblioteca → Fuentes desconocidas → Mave**
 
 ### Controles en VR
-- **Mirar y girar:** con la cabeza; para dar la vuelta hay que girar físicamente
-- **Caminar:** joystick izquierdo, hacia donde se está mirando
-- **Menús:** aparecen flotando al frente. Se apunta con el control (sale un láser azul) y se pulsa con el **gatillo** o el botón **A/X**
+- **Mirar y girar:** con la cabeza; para dar la vuelta, el jugador gira físicamente
+- **Caminar:** joystick izquierdo, en la dirección en que se mira
+- **Menús:** aparecen flotando al frente. Se apunta con el control, que muestra un láser azul, y se pulsa con el **gatillo** o el botón **A/X**
 
-Los menús son Canvas en modo *Screen Space - Overlay*, que no se dibuja en VR. `VRMenuSupport` los convierte a *World Space* al ejecutar con gafas, y `VRHeadTracking` aplica el movimiento de la cabeza a la cámara del jugador (`Camera`, dentro de `Player`), porque Unity solo lo hace automáticamente con la cámara etiquetada *MainCamera*. En el PC ninguno de los dos hace nada.
+Con las gafas activas, `VRMenuSupport` coloca los menús en el espacio 3D frente al jugador y `VRHeadTracking` mueve la cámara del jugador (`Camera`, dentro de `Player`) con la cabeza. En el PC ninguno de los dos interviene.
+
+### Solución de problemas
+
+| Síntoma | Causa | Solución |
+|---------|-------|----------|
+| Windows muestra "Dispositivo USB desconocido" o las gafas no aparecen en **Run Device** | Cable USB solo de carga | Usar un cable USB-C de datos |
+| El juego abre como una ventana plana | Oculus desactivado en la pestaña Android de XR Plug-in Management | Activarlo y volver a compilar |
 
 ### Ver los registros del juego
-Con las gafas conectadas, los mensajes de Unity (ruta del BFS, tiempo del agente, errores) se pueden leer con `adb`, que viene con el módulo de Android de Unity:
+Los mensajes de Unity (ruta del BFS, tiempo del agente, errores) se leen con `adb` mientras las gafas están conectadas. `adb` viene incluido en el módulo de Android de Unity:
 
 ```bash
 adb logcat -s Unity
 ```
 
-`adb.exe` está en `<carpeta de Unity>/Editor/Data/PlaybackEngines/AndroidPlayer/SDK/platform-tools/`. En las pruebas, el laberinto Mediano corre a 72 FPS estables, el máximo de las Quest 2.
+`adb.exe` está en `<carpeta de Unity>/Editor/Data/PlaybackEngines/AndroidPlayer/SDK/platform-tools/`. En las pruebas, el laberinto Mediano corrió a 72 FPS estables, la frecuencia máxima de las Quest 2.
 
 ## Visualizar la Búsqueda BFS
 
 El agente puede mostrar cómo explora el laberinto antes de moverse:
 
 1. Abrir una escena en `Assets/Scenes` (Fácil, Medio o Difícil)
-2. En **Hierarchy** seleccionar el agente: Esta nombrado como "Agente"
+2. En **Hierarchy**, seleccionar el objeto "Agente"
 3. En el **Inspector**, dentro de "Visualizacion de la busqueda BFS", marcar **Show Search**
 4. Pulsar **Play**
 
@@ -152,7 +153,7 @@ Opciones del Inspector:
 - **Path Display Seconds**: tiempo que se muestra la ruta antes de que el agente arranque
 - **Overhead View Key**: tecla para alternar la vista aérea
 
-Para medir los tiempos del agente se debe dejar **Show Search** desactivado, ya que la animación retrasa el inicio del movimiento.
+Para medir los tiempos del agente, **Show Search** debe quedar desactivado, porque la animación retrasa el inicio del movimiento.
 
 ## Estructura del Código
 
@@ -163,8 +164,8 @@ Para medir los tiempos del agente se debe dejar **Show Search** desactivado, ya 
 | `Assets/MazeBfsAgent.cs` | Agente que calcula la ruta, la recorre y muestra la visualización |
 | `Assets/Facil/Facil.cs`, `Assets/Medio/Medio.cs`, `Assets/Dificil.cs` | Matriz de cada laberinto |
 | `Assets/Facil/Movimiento1.cs`, `Assets/Movimiento2.cs`, `Assets/Movimiento3.cs` | Agente de cada nivel |
-| `Assets/el jugador mk.cs` | Control en primera persona del jugador |
-| `Assets/VRHeadTracking.cs` | Aplica el movimiento de la cabeza a la cámara del jugador en VR |
+| `Assets/PlayerController.cs` | Control en primera persona del jugador |
+| `Assets/VRHeadTracking.cs` | Mueve la cámara del jugador con la cabeza en VR |
 | `Assets/VRMenuSupport.cs` | Muestra los menús frente al jugador en VR y permite pulsarlos con el control |
 | `Assets/MenuPausa*.cs`, `Assets/Menuinicial.cs`, `Assets/Dificultad.cs` | Menús y selección de dificultad |
 
@@ -172,5 +173,3 @@ Para medir los tiempos del agente se debe dejar **Show Search** desactivado, ya 
 - Jeremy Lewis Herrera Acuña
 - Anderson Joseph Ochoa Trujillo
 - Juan Pablo Hoyos Sanchez
-
-

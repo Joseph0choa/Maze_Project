@@ -24,7 +24,7 @@ public abstract class MazeBfsAgent : MonoBehaviour
     public float pathDisplaySeconds = 2f;
     public KeyCode overheadViewKey = KeyCode.V;
 
-    // Mismos valores que la version original, para no alterar los tiempos del agente.
+    // Velocidad del agente (unidades por segundo) y distancia para dar una celda por alcanzada.
     const float MoveSpeed = 3f;
     const float ArrivalThreshold = 0.1f;
 

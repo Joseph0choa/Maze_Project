@@ -167,7 +167,7 @@ public class MazeOptimization1 : MonoBehaviour
     {
         if (mazeGenerated) return; // Evita generar el laberinto si ya ha sido generado
 
-        // MazeBuilder borra el laberinto anterior y crea paredes y piso optimizados
+        // MazeBuilder borra el laberinto generado y crea las paredes y el piso
         MazeBuilder.Rebuild(
             maze,
             cellSize,

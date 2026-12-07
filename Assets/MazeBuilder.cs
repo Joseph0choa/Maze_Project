@@ -5,28 +5,24 @@ using UnityEngine.Rendering;
 
 // Genera la geometria del laberinto (paredes y piso) a partir de la matriz.
 //
-// - Piso: un unico quad (2 triangulos) con un BoxCollider. Antes se colocaba un Plane
-//   de Unity (10x10 unidades, 200 triangulos) en cada celda transitable, lo que sumaba
-//   millones de triangulos superpuestos en Medio y Dificil.
+// - Piso: un unico quad (2 triangulos) que cubre todo el laberinto, con un BoxCollider.
 // - Paredes: solo se crean las caras visibles. Se omiten las caras que tocan otra pared
 //   y la cara inferior (queda bajo el piso), y las caras contiguas del mismo plano se
 //   unen en un solo rectangulo.
 // - Todo se crea dentro de un objeto "GeneratedMaze", que se borra completo antes de
-//   regenerar. Antes Medio y Dificil no encontraban sus paredes ("CombinedWalls_0".."_8")
-//   al limpiar y el laberinto quedaba duplicado al pasar del editor a Play.
+//   regenerar, asi el laberinto nunca queda duplicado.
 public static class MazeBuilder
 {
     public const string RootName = "GeneratedMaze";
     const string MeshPrefix = RootName + "_";
 
-    // Nombres que usaban las versiones anteriores de los scripts.
+    // Objetos generados con otros nombres que tambien se borran al regenerar.
     static readonly string[] LegacyNames = { "CombinedWalls", "CombinedFloors" };
     const int LegacyChunkCount = 9;
 
-    // El Plane anterior media 10x10, asi que el piso sobresalia 5 unidades mas alla
-    // de las celdas del borde. Se conserva ese margen para no dejar huecos.
+    // El piso sobresale 5 unidades mas alla de las celdas del borde.
     const float FloorMargin = 5f;
-    // Unidades que cubre una repeticion de la textura del piso (igual que el Plane).
+    // Unidades que cubre una repeticion de la textura del piso.
     const float FloorTextureTileSize = 10f;
     // Grosor del BoxCollider del piso, hacia abajo desde y = 0.
     const float FloorColliderThickness = 1f;
@@ -219,7 +215,7 @@ public static class MazeBuilder
     }
 
     // Respaldo cuando las paredes no llenan la celda (wallScale menor que cellSize):
-    // un cubo completo por pared, igual que la version anterior.
+    // un cubo completo por pared.
     static void AddWallCubes(QuadMeshBuilder builder, int[,] maze, RectInt cells,
         Vector2 cellSize, Vector3 wallScale)
     {
